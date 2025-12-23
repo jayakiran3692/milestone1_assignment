@@ -1,0 +1,89 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### A_SalesOrder
+GET {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrder
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_SalesOrder
+POST {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrder
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "SalesOrder": "er-5812921",
+  "SalesOrderType": "2921",
+  "SalesOrganization": "2921",
+  "DistributionChannel": "21",
+  "OrganizationDivision": "21",
+  "SoldToParty": "ty-5812921",
+  "PurchaseOrderByCustomer": "PurchaseOrderByCustomer-5812921"
+}
+
+
+### A_SalesOrder
+PATCH {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrder/er-5812921
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "SalesOrder": "er-5812921",
+  "SalesOrderType": "2921",
+  "SalesOrganization": "2921",
+  "DistributionChannel": "21",
+  "OrganizationDivision": "21",
+  "SoldToParty": "ty-5812921",
+  "PurchaseOrderByCustomer": "PurchaseOrderByCustomer-5812921"
+}
+
+
+### A_SalesOrder
+DELETE {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrder/er-5812921
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_SalesOrderItem
+GET {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrderItem
+Authorization: Basic {{username}}:{{password}}
+
+
+### A_SalesOrderItem
+POST {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrderItem
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "SalesOrder": "em-1550760",
+  "SalesOrderItem": "550760",
+  "HigherLevelItem": "550760",
+  "HigherLevelItemUsage": "0",
+  "SalesOrderItemCategory": "0760",
+  "SalesOrderItemText": "SalesOrderItemText-1550760",
+  "PurchaseOrderByCustomer": "PurchaseOrderByCustomer-1550760"
+}
+
+
+### A_SalesOrderItem
+PATCH {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrderItem(SalesOrder='em-1550760',SalesOrderItem='550760')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "SalesOrder": "em-1550760",
+  "SalesOrderItem": "550760",
+  "HigherLevelItem": "550760",
+  "HigherLevelItemUsage": "0",
+  "SalesOrderItemCategory": "0760",
+  "SalesOrderItemText": "SalesOrderItemText-1550760",
+  "PurchaseOrderByCustomer": "PurchaseOrderByCustomer-1550760"
+}
+
+
+### A_SalesOrderItem
+DELETE {{server}}/odata/v4/zapi-sales-order-srvsample/A_SalesOrderItem(SalesOrder='em-1550760',SalesOrderItem='550760')
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}

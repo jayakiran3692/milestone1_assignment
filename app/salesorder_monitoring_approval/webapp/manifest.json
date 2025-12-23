@@ -1,0 +1,181 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.ust.somoapp.salesordermonitoringapproval",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.0",
+      "toolsId": "f341fa97-662f-42c4-8e77-6aa2fa355b71"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/zapi-sales-order-srvsample/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.ust.somoapp.salesordermonitoringapproval.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "A_SalesOrderList",
+          "target": "A_SalesOrderList"
+        },
+        {
+          "pattern": "A_SalesOrder({key}):?query:",
+          "name": "A_SalesOrderObjectPage",
+          "target": "A_SalesOrderObjectPage"
+        },
+        {
+          "pattern": "A_SalesOrder({key})/to_Item({key2}):?query:",
+          "name": "A_SalesOrderItemObjectPage",
+          "target": "A_SalesOrderItemObjectPage"
+        }
+      ],
+      "targets": {
+        "A_SalesOrderList": {
+          "type": "Component",
+          "id": "A_SalesOrderList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/A_SalesOrder",
+              "variantManagement": "Page",
+              "navigation": {
+                "A_SalesOrder": {
+                  "detail": {
+                    "route": "A_SalesOrderObjectPage"
+                  }
+                }
+              },
+              "hideFilterBar": false,
+              "defaultTemplateAnnotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView1",
+              "content": {
+                "header": {
+                  "actions": {
+                    "Approve": {
+                      "press": "com.ust.somoapp.salesordermonitoringapproval.test.integration.pages.A_SalesOrderItemObjectPage.button",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Approve"
+                    },
+                    "Reject": {
+                      "press": "com.ust.somoapp.salesordermonitoringapproval.test.integration.pages.A_SalesOrderItemObjectPage.button",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Reject",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Approve"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "A_SalesOrderObjectPage": {
+          "type": "Component",
+          "id": "A_SalesOrderObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/A_SalesOrder",
+              "navigation": {
+                "to_Item": {
+                  "detail": {
+                    "route": "A_SalesOrderItemObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "A_SalesOrderItemObjectPage": {
+          "type": "Component",
+          "id": "A_SalesOrderItemObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/A_SalesOrder/to_Item"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}

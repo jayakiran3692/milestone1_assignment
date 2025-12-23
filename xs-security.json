@@ -1,0 +1,49 @@
+{
+    "xsappname": "salesorder_monitoring_approval",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.SO_Employee",
+      "description": "SO_Employee"
+    },
+    {
+      "name": "$XSAPPNAME.SO_Manager",
+      "description": "Manager"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "SO_Employee",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.SO_Employee"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "SO_Manager",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.SO_Manager"
+      ],
+      "attribute-references": []
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "SO_EmployeeRole",
+      "description": "Employee Role Collection",
+      "role-template-references": [
+        "$XSAPPNAME.SO_Employee"
+      ]
+    },
+    {
+      "name": "SO_ManagerRole",
+      "description": "Manager Role Collection",
+      "role-template-references": [
+        "$XSAPPNAME.SO_Manager"
+      ]
+    }
+  ],
+  "attributes" : []
+}
